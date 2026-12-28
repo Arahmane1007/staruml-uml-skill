@@ -82,7 +82,7 @@ Lis le fichier correspondant **avant** de produire ou de réviser. Ne travaille 
 
 Quand le diagramme doit finir dans un document :
 
-1. Exporter depuis StarUML — avec StarUML 8, `get_diagram_image_by_id` (PNG) ou le menu d'export ; avec StarUML 7, `diagram_export` (un diagramme) ou `project_export_all` (tous), formats `png` / `svg` / `jpeg` / `pdf`.
+1. Exporter depuis StarUML — avec StarUML 8, `get_diagram_image_by_id` (PNG) ou le menu d'export ; avec StarUML 6 ou 7, `diagram_export` (un diagramme) ou `project_export_all` (tous), formats `png` / `svg` / `jpeg` / `pdf`.
 2. Privilégier **SVG** si le document le supporte (vectoriel, net à l'impression), **PNG** sinon.
 3. Enchaîner avec le skill de rédaction du rapport pour l'insertion et la légende.
 

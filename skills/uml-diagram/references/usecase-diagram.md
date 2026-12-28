@@ -62,4 +62,4 @@ Si tu hésites, demande-toi si le scénario nominal (le cas qui se passe bien, s
 - Frontière du système absente.
 
 ## Matérialisation StarUML
-Avec StarUML 8, passe par `execute_script` (voir `staruml-tooling.md`). Avec StarUML 7, le serveur `staruml-usecase` **ne dispose pas d'import Mermaid fiable pour ce type** (Mermaid gère mal include/extend). Construis élément par élément avec les outils CRUD : `usecase_create_actor`, `usecase_create_use_case`, `usecase_create_subject` (frontière), puis `usecase_create_association`, `usecase_create_include`, `usecase_create_extend`, `usecase_create_generalization`. Voir `staruml-tooling.md`.
+Avec StarUML 8, passe par `execute_script` (voir `staruml-tooling.md`). Avec StarUML 6 ou 7, le serveur `staruml-usecase` **ne dispose pas d'import Mermaid fiable pour ce type** (Mermaid gère mal include/extend). Construis élément par élément avec les outils CRUD : `usecase_create_actor`, `usecase_create_use_case`, `usecase_create_subject` (frontière), puis `usecase_create_association`, `usecase_create_include`, `usecase_create_extend`, `usecase_create_generalization`. Voir `staruml-tooling.md`.

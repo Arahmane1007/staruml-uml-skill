@@ -19,14 +19,14 @@ Toi ──▶ Agent IA ──▶ Serveur MCP ──▶ StarUML
 
 ## Ce que le skill sait faire
 
-| Diagramme | StarUML 8 | StarUML 7 |
+| Diagramme | StarUML 8 | StarUML 6 et 7 |
 |---|---|---|
 | Classes | Mermaid, puis script | Mermaid ou élément par élément |
 | Cas d'utilisation | Script (expérimental) | Élément par élément |
 | Séquence | Mermaid, puis script | Mermaid ou élément par élément |
-| États | Mermaid | Mermaid |
-| Activité | Approximation par flowchart | Approximation par flowchart |
-| Entités-associations (ERD) | Mermaid | Mermaid |
+| États | Mermaid | Mermaid (version 7 seulement) |
+| Activité | Approximation par flowchart | Approximation par flowchart (version 7 seulement) |
+| Entités-associations (ERD) | Mermaid | Mermaid (version 7 seulement) |
 
 Il sait aussi **relire** un diagramme existant et classer les problèmes en erreurs, avertissements et suggestions.
 
@@ -63,14 +63,16 @@ claude mcp add staruml-mcp-server -- npx -y staruml-mcp-server@0.3
 
 Ouvre un projet dans StarUML. Au premier appel de l'agent, clique sur **Allow**.
 
-#### StarUML 7
+#### StarUML 6 ou 7
 
 <details>
-<summary>Étapes pour StarUML 7</summary>
+<summary>Étapes pour StarUML 6 ou 7</summary>
 
 Cette voie utilise les serveurs communautaires de [pontasan](https://github.com/pontasan). L'extension `staruml-controller` n'est plus maintenue par son auteur : préfère StarUML 8 si tu peux.
 
 Il faut Node.js 20 ou plus, et Git.
+
+> **Sécurité.** Le Controller accepte les connexions venant du réseau, en HTTP non chiffré. Utilise la version 2.0.0 ou plus : les versions 1.x n'ont pas de mot de passe. Évite de le lancer sur un Wi-Fi public et arrête-le après usage (`Tools > StarUML Controller > Stop Server`).
 
 1. Ferme StarUML, puis place l'extension **StarUML Controller 2.0.0** dans son dossier d'extensions.
 
@@ -111,6 +113,8 @@ Il faut Node.js 20 ou plus, et Git.
 4. Dans StarUML : `Tools > StarUML Controller > Start Server`. Garde le port `12345` et copie le mot de passe affiché.
 5. Ajoute [`config/staruml-7.example.json`](config/staruml-7.example.json) à la configuration de ton client MCP. Remplace `/CHEMIN/VERS` et `VOTRE_MOT_DE_PASSE`. Ne publie jamais ce mot de passe.
 
+   Avec StarUML 6, retire l'entrée `staruml-mcp-server` : le serveur officiel demande StarUML 7 ou plus.
+
 </details>
 
 ### 3. Vérifier
@@ -124,9 +128,9 @@ Redémarre ton agent, ouvre un projet vide dans StarUML, puis demande :
 | Problème | Solution |
 |---|---|
 | L'agent ne se connecte pas (StarUML 8) | `Preferences > API Server > Run on Start`, puis redémarre StarUML |
-| L'agent ne se connecte pas (StarUML 7) | Relance `Tools > StarUML Controller > Start Server` |
-| Erreur 401 (StarUML 7) | Le mot de passe de la configuration doit être celui de StarUML |
-| Trop d'outils pour ton agent (StarUML 7) | N'active que le serveur du diagramme en cours |
+| L'agent ne se connecte pas (StarUML 6 ou 7) | Relance `Tools > StarUML Controller > Start Server` |
+| Erreur 401 (StarUML 6 ou 7) | Le mot de passe de la configuration doit être celui de StarUML |
+| Trop d'outils pour ton agent (StarUML 6 ou 7) | N'active que le serveur du diagramme en cours |
 
 ## Contribuer
 

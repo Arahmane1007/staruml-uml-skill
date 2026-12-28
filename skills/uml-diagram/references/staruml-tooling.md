@@ -8,10 +8,11 @@ StarUML doit être **ouvert** avec un projet actif. Ensuite, regarde quels outil
 | Outils disponibles | Voie | Section à suivre |
 |---|---|---|
 | `execute_script` (serveur officiel 0.3) | **StarUML 8** (8.1 ou plus) | « Voie StarUML 8 » |
-| `class_*`, `usecase_*`, `seq_*` (serveurs communautaires) | **StarUML 7** | Matrice et « Voie CRUD » |
+| `class_*`, `usecase_*`, `seq_*` (serveurs communautaires) | **StarUML 6 ou 7** | Matrice et « Voie CRUD » |
 
 - **StarUML 8** : l'API intégrée écoute sur le port `58321`. Au premier appel, StarUML affiche une demande d'accès : l'utilisateur doit cliquer sur **Allow**.
-- **StarUML 7** : l'extension StarUML Controller 2.0.0 doit être lancée (`Tools > StarUML Controller > Start Server`, port `12345`), avec le même mot de passe que `STARUML_PASSWORD` dans la configuration MCP. Ne demande jamais ce mot de passe dans la conversation.
+- **StarUML 6 ou 7** : l'extension StarUML Controller 2.0.0 doit être lancée (`Tools > StarUML Controller > Start Server`, port `12345`), avec le même mot de passe que `STARUML_PASSWORD` dans la configuration MCP. Ne demande jamais ce mot de passe dans la conversation.
+- **StarUML 6** : le serveur officiel n'est pas disponible. États, activité et ERD se font alors à la main ; dis-le à l'utilisateur.
 
 ## Voie StarUML 8
 
@@ -29,7 +30,7 @@ Règles pour `execute_script` :
 
 Après chaque création, regarde le résultat avec `get_diagram_image_by_id` (l'identifiant vient de `get_all_diagrams_info`). Cet outil renvoie un PNG ; pour un SVG ou un PDF, l'utilisateur exporte depuis le menu de StarUML.
 
-## Matrice de capacités (StarUML 7)
+## Matrice de capacités (StarUML 6 ou 7)
 
 | Type | Import Mermaid | CRUD élément par élément | Voie recommandée |
 |---|---|---|---|
@@ -42,14 +43,14 @@ Après chaque création, regarde le résultat avec `get_diagram_image_by_id` (l'
 
 > Règle : si la ligne dit « manuel » ou « approximation », **préviens l'utilisateur** que le rendu peut demander un ajustement dans StarUML, avant de lancer. Ne présente pas un résultat approximatif comme conforme.
 
-## Les deux familles de serveurs (StarUML 7)
+## Les deux familles de serveurs (StarUML 6 ou 7)
 
 - **`staruml-mcp-server`** (officiel) : `generate_diagram(code)` — génère un diagramme entier d'un coup depuis du Mermaid. Rapide, pratique pour un premier jet, couvre le plus de types (classDiagram, sequenceDiagram, flowchart, erDiagram, stateDiagram, mindmap, requirementDiagram). Aucun contrôle fin ensuite.
 - **`staruml-class` / `-usecase` / `-seq`** (communautaires) : import Mermaid **plus** un CRUD complet (créer/lire/modifier/supprimer chaque élément et relation, positionner les vues, exporter). C'est la voie du travail itératif.
 
 Les deux cohabitent. Choisis selon que tu veux « tout d'un coup » (officiel) ou « ajuster ensuite » (communautaire).
 
-## Voie CRUD — ordre de construction (StarUML 7)
+## Voie CRUD — ordre de construction (StarUML 6 ou 7)
 
 Toujours **éléments d'abord, relations ensuite** (une relation référence des éléments existants).
 
@@ -64,7 +65,7 @@ Après création, `diagram_layout` applique une mise en page automatique (utile,
 ## Import Mermaid — bon usage
 Passe le code Mermaid **complet** dans le paramètre `code`. Le serveur crée le diagramme dans le projet ouvert. Rappel des correspondances de flèches côté classes dans `class-diagram.md`. Après import, ouvre le diagramme dans StarUML et vérifie visuellement : l'import ne garantit ni la disposition ni parfois le type exact de certaines relations.
 
-## Export vers image / rapport (StarUML 7)
+## Export vers image / rapport (StarUML 6 ou 7)
 - **Un diagramme** : `diagram_export(id, path, format)` — récupère l'`id` via `*_list_diagrams` ou `diagram_list`.
 - **Tous** : `project_export_all(path, format)`.
 - Formats : `png`, `svg`, `jpeg`, `pdf`.
@@ -75,8 +76,8 @@ Passe le code Mermaid **complet** dans le paramètre `code`. Le serveur crée le
 ## Diagnostic rapide
 | Symptôme | Cause probable |
 |---|---|
-| Erreur de connexion sur un appel CRUD (StarUML 7) | Controller non démarré dans StarUML, ou mauvais port |
-| Erreur 401 ou mot de passe manquant (StarUML 7) | `STARUML_PASSWORD` absent ou différent de celui du Controller |
+| Erreur de connexion sur un appel CRUD (StarUML 6 ou 7) | Controller non démarré dans StarUML, ou mauvais port |
+| Erreur 401 ou mot de passe manquant (StarUML 6 ou 7) | `STARUML_PASSWORD` absent ou différent de celui du Controller |
 | Erreur de connexion (StarUML 8) | API désactivée : `Preferences > API Server > Run on Start`, puis redémarrer StarUML |
 | Accès refusé (StarUML 8) | L'utilisateur n'a pas cliqué sur **Allow** dans StarUML |
 | Import Mermaid « réussi » mais diagramme absent | Pas de projet ouvert, ou diagramme créé hors de la vue courante |
