@@ -1,0 +1,10 @@
+{
+  "name": "staruml-uml-skill",
+  "version": "0.1.0",
+  "description": "Crée et révise des diagrammes UML rigoureux dans StarUML via MCP : cas d'utilisation, séquence, classes, états, activité, ERD.",
+  "author": { "name": "Arahmane1007" },
+  "homepage": "https://github.com/Arahmane1007/staruml-uml-skill",
+  "repository": "https://github.com/Arahmane1007/staruml-uml-skill",
+  "license": "MIT",
+  "keywords": ["uml", "staruml", "mcp", "diagram", "skill"]
+}

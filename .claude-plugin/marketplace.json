@@ -1,0 +1,12 @@
+{
+  "name": "staruml-uml-skill",
+  "owner": { "name": "Arahmane1007" },
+  "metadata": { "description": "Skill UML pour StarUML" },
+  "plugins": [
+    {
+      "name": "staruml-uml-skill",
+      "source": "./",
+      "description": "Crée et révise des diagrammes UML rigoureux dans StarUML via MCP."
+    }
+  ]
+}

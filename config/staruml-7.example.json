@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "staruml-mcp-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "staruml-mcp-server@0.1.0"
+      ]
+    },
+    "staruml-class": {
+      "command": "node",
+      "args": [
+        "/CHEMIN/VERS/staruml-mcp/staruml-controller-class-mcp/dist/index.js"
+      ],
+      "env": {
+        "STARUML_PASSWORD": "VOTRE_MOT_DE_PASSE"
+      }
+    },
+    "staruml-usecase": {
+      "command": "node",
+      "args": [
+        "/CHEMIN/VERS/staruml-mcp/staruml-controller-usecase-mcp/dist/index.js"
+      ],
+      "env": {
+        "STARUML_PASSWORD": "VOTRE_MOT_DE_PASSE"
+      }
+    },
+    "staruml-seq": {
+      "command": "node",
+      "args": [
+        "/CHEMIN/VERS/staruml-mcp/staruml-controller-seq-mcp/dist/index.js"
+      ],
+      "env": {
+        "STARUML_PASSWORD": "VOTRE_MOT_DE_PASSE"
+      }
+    }
+  }
+}
